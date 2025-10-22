@@ -6,6 +6,8 @@ import numpy as np
 import h5py
 from pathlib import Path
 import sys
+import matplotlib
+matplotlib.use('Agg')  # Use non-interactive backend
 import matplotlib.pyplot as plt
 
 # Add project root to Python path
@@ -99,18 +101,14 @@ def test_preprocessing():
     # Save figure
     output_path = Path("data/processed/preprocessing_comparison.png")
     plt.savefig(output_path, dpi=150, bbox_inches='tight')
-    print(f"📊 Visualization saved to: {output_path}")
-    
-    try:
-        plt.show()
-    except:
-        print("   (Display not available, but image saved)")
+    plt.close()
+    print(f"✅ Visualization saved to: {output_path}")
     
     print("\n" + "="*60)
     print("✅ Preprocessing pipeline working correctly!")
     print("\nNext steps:")
-    print("  1. Run: python scripts/train_baseline_classifier.py")
-    print("  2. Train full EEG encoder: python src/training/train_encoder.py")
+    print("  1. Open: data/processed/preprocessing_comparison.png")
+    print("  2. Run: python scripts/train_baseline_classifier.py")
     print("="*60)
     
     return True
