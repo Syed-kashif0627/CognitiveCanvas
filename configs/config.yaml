@@ -1,0 +1,86 @@
+# CognitiveCanvas Configuration File
+
+project:
+  name: "CognitiveCanvas"
+  version: "1.0.0"
+  description: "Visual Reconstruction from EEG Signals"
+  random_seed: 42
+
+data:
+  dataset_name: "MindBigData"  # or "THINGS-EEG", "ImageNet-EEG"
+  data_root: "./data/raw"
+  processed_root: "./data/processed"
+  num_classes: 10  # Start small
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  
+  # EEG parameters
+  eeg:
+    sampling_rate: 128  # Hz
+    num_channels: 14  # Adjust based on your dataset
+    epoch_duration: 1.0  # seconds
+    baseline_correction: true
+    bandpass_filter:
+      low: 0.5
+      high: 50.0
+
+preprocessing:
+  ica_components: 10
+  artifact_rejection: true
+  normalization: "zscore"  # or "minmax", "robust"
+  augmentation:
+    enabled: true
+    time_shift: true
+    gaussian_noise: 0.01
+
+model:
+  encoder:
+    type: "EEGNet"  # or "Transformer", "CNN"
+    input_channels: 14
+    output_dim: 512  # CLIP embedding dimension
+    dropout: 0.5
+    
+  decoder:
+    type: "StableDiffusion"  # or "LatentDiffusion", "VAE-GAN"
+    pretrained: "runwayml/stable-diffusion-v1-5"
+    image_size: 64  # Start small, scale to 256/512
+    guidance_scale: 7.5
+    num_inference_steps: 50
+
+training:
+  batch_size: 32
+  num_epochs: 100
+  learning_rate: 0.0001
+  optimizer: "AdamW"
+  scheduler: "CosineAnnealingLR"
+  gradient_clip: 1.0
+  
+  # Loss weights
+  losses:
+    contrastive_weight: 1.0
+    reconstruction_weight: 1.0
+    perceptual_weight: 0.1
+  
+  # Hardware
+  device: "cuda"  # or "cpu"
+  mixed_precision: true
+  num_workers: 4
+
+evaluation:
+  metrics:
+    - "FID"  # Frechet Inception Distance
+    - "IS"   # Inception Score
+    - "CLIP_similarity"
+    - "SSIM"
+    - "PSNR"
+  save_samples: true
+  num_samples: 100
+
+logging:
+  use_wandb: true
+  wandb_project: "CognitiveCanvas"
+  save_checkpoint_every: 5
+  log_every: 100
+  checkpoint_dir: "./checkpoints"
+  results_dir: "./results"
