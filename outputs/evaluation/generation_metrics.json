@@ -1,0 +1,57 @@
+{
+  "reference": "data\\processed\\test.pt",
+  "device": "cpu",
+  "metrics": {
+    "outputs\\generated_images_improved\\retrieval": {
+      "folder": "outputs\\generated_images_improved\\retrieval",
+      "suffix": "retrieved",
+      "num_pairs": 16,
+      "matched_indices": null,
+      "fid": 318.2583141558698,
+      "clip_similarity": 0.5626479974016547,
+      "note": "Evaluated from composite image: retrieval_grid.png"
+    },
+    "outputs\\generated_images_improved\\hybrid": {
+      "folder": "outputs\\generated_images_improved\\hybrid",
+      "suffix": "hybrid",
+      "num_pairs": 12,
+      "matched_indices": [
+        1243,
+        1348,
+        1399,
+        177,
+        210,
+        212,
+        2211,
+        2343,
+        34,
+        753,
+        82,
+        945
+      ],
+      "fid": 470.68872168399923,
+      "clip_similarity": 0.5321069781978925
+    },
+    "outputs\\generated_images_improved": {
+      "folder": "outputs\\generated_images_improved",
+      "suffix": "from_eeg",
+      "num_pairs": 12,
+      "matched_indices": [
+        1243,
+        1348,
+        1399,
+        177,
+        210,
+        212,
+        2211,
+        2343,
+        34,
+        753,
+        82,
+        945
+      ],
+      "fid": 434.7621935842179,
+      "clip_similarity": 0.5056690474351248
+    }
+  }
+}

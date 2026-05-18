@@ -205,6 +205,12 @@ python scripts/train_eeg_encoder_v2.py
 python scripts/generate_images.py
 ```
 
+### Phase 5: Streamlit Demo UI
+```bash
+streamlit run streamlit_app.py
+```
+This opens a web dashboard to browse the generated retrieval, hybrid, and diffusion images, along with the evaluation metrics.
+
 ## Preprocessing Pipeline
 
 ```

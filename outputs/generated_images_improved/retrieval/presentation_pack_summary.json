@@ -1,0 +1,18 @@
+{
+  "best_correlated": {
+    "sample_idx": 1348,
+    "corr_score": 0.9854112863540649,
+    "visual_score": 359.4568327328395
+  },
+  "best_visual": {
+    "sample_idx": 1399,
+    "corr_score": 0.9478641748428345,
+    "visual_score": 2921.4998682291357
+  },
+  "worst_case": {
+    "sample_idx": 212,
+    "corr_score": 0.862165629863739,
+    "visual_score": 2432.1997328177777
+  },
+  "n_candidates": 16
+}

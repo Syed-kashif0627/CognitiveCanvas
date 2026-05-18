@@ -25,6 +25,7 @@ timm>=0.9.0
 matplotlib>=3.7.0
 seaborn>=0.12.0
 plotly>=5.14.0
+streamlit>=1.33.0
 
 # Experiment Tracking & Logging
 wandb>=0.15.0
