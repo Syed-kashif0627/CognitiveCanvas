@@ -64,6 +64,7 @@ outputs/generated_images_improved/comparison_improved.png
 !outputs/generated_images_improved/retrieval/retrieval_metrics.json
 
 # Pre-trained Stable Diffusion (download at runtime)
+models/ 
 models/stable_diffusion_v1_5/
 !models/stable_diffusion_v1_5/.gitkeep
 
