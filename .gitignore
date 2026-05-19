@@ -46,6 +46,37 @@ checkpoints/*.pth
 checkpoints/*.ckpt
 !checkpoints/.gitkeep
 
+# Output artifacts (large, can be regenerated)
+outputs/checkpoints/
+outputs/checkpoints_v2/
+outputs/checkpoints_v3/
+outputs/logs/
+outputs/generated_images/
+outputs/generated_images_improved/sample_*.png
+outputs/generated_images_improved/comparison_improved.png
+!outputs/evaluation/
+!outputs/generated_images_improved/presentation_pack.png
+!outputs/generated_images_improved/presentation_pack_summary.json
+!outputs/generated_images_improved/hybrid/presentation_pack.png
+!outputs/generated_images_improved/hybrid/presentation_pack_summary.json
+!outputs/generated_images_improved/retrieval/presentation_pack.png
+!outputs/generated_images_improved/retrieval/presentation_pack_summary.json
+!outputs/generated_images_improved/retrieval/retrieval_metrics.json
+
+# Pre-trained Stable Diffusion (download at runtime)
+models/stable_diffusion_v1_5/
+!models/stable_diffusion_v1_5/.gitkeep
+
+# Large data files (download/generate at runtime)
+data/processed/train.pt
+data/processed/test.pt
+data/processed/clip_embeddings_train.pt
+data/processed/clip_embeddings_test.pt
+data/processed/*.h5
+
+# Tests
+tests/
+
 # Results
 results/images/*
 results/metrics/*

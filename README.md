@@ -75,28 +75,51 @@ EEG:    (N, 5, 384)        → N samples × 5 channels × 384 timepoints
 Images: (N, 3, 150, 150)   → N samples × RGB × 150 × 150 pixels
 ```
 
-## Installation
+## Installation & Setup
 
-### 1. Create Virtual Environment
+### 1. Clone Repository
+
+```bash
+git clone <your-repo-url>
+cd CognitiveCanvas
+```
+
+### 2. Create Virtual Environment
 
 ```bash
 python -m venv venv
-.\venv\Scripts\activate       # Windows
+.\venv\Scripts\activate       # Windows PowerShell
+# or
+source venv/bin/activate      # Linux/Mac
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
-pip install open_clip_torch
+```
+
+### 4. Regenerate Large Files (First Run Only)
+
+After cloning, you'll need to regenerate the data and models:
+
+```bash
+# Option A: Full pipeline (downloads dataset, preprocesses, trains)
+python scripts/preprocess.py              # Downloads MindBigData from HuggingFace (~3.6GB)
+python scripts/train_eeg_encoder_v3.py    # Trains EEG encoder (~30 min on GPU)
+python scripts/generate_images.py         # Generates outputs
+
+# Option B: Quick demo (uses pre-generated outputs only)
+streamlit run streamlit_app.py            # View the UI with existing evaluation results
 ```
 
 ### Required Packages
-- `torch` (PyTorch)
+- `torch` (PyTorch) — GPU recommended
 - `numpy`, `scipy`, `pandas`
-- `matplotlib`
-- `open_clip_torch` (CLIP embeddings)
-- `huggingface_hub` (dataset download)
+- `matplotlib`, `seaborn`, `plotly`
+- `diffusers`, `transformers`, `accelerate`
+- `streamlit` (for the UI)
+- `clip` (from OpenAI GitHub)
 
 ## Architecture
 
@@ -275,6 +298,40 @@ Gap:              96.1%  ← Severe overfitting
 | **Matplotlib** | Data visualization |
 | **HuggingFace Hub** | Dataset download |
 | **Stable Diffusion** | Image generation (upcoming) |
+
+## Excluded Files (GitHub Repository Size Optimization)
+
+The following large files are **excluded** from the repository via `.gitignore` to keep repo size under 2GB:
+
+| Excluded Item | Size | Regeneration Command |
+|---------------|------|----------------------|
+| `models/stable_diffusion_v1_5/` | ~4 GB | Automatic on first `generate_images.py` run |
+| `data/processed/*.pt` (train/test tensors) | ~3.6 GB | `python scripts/preprocess.py` |
+| `data/processed/*.h5` | ~1 GB | Same as above |
+| `outputs/checkpoints_v*/` (all epochs) | ~500 MB | `python scripts/train_eeg_encoder_v*.py` |
+| `outputs/logs/` | ~50 MB | Generated during training |
+| `outputs/generated_images/` (raw samples) | ~200 MB | `python scripts/generate_images.py` |
+
+**Kept in repo** (presentation materials for documentation):
+- `outputs/evaluation/generation_metrics.json` — FID/CLIP scores
+- `outputs/generated_images_improved/*/presentation_pack*.png` — Best/worst case samples
+- `outputs/generated_images_improved/*/presentation_pack_summary.json` — Analysis summary
+
+### First-Time Setup (After Cloning)
+
+Run the cleanup script if you previously committed large files:
+```bash
+python cleanup_for_github.py   # Removes large artifacts from git cache
+git add .
+git commit -m "Cleanup: Remove large artifacts"
+```
+
+Then regenerate as needed:
+```bash
+python scripts/preprocess.py              # ~5 min, downloads dataset
+python scripts/train_eeg_encoder_v3.py    # ~30 min, trains encoder
+python scripts/generate_images.py         # ~10 min, generates outputs
+```
 
 ## Research References
 
