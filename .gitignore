@@ -41,33 +41,36 @@ data/generated/*
 !data/generated/.gitkeep
 
 # Model Checkpoints
-checkpoints/*.pt
-checkpoints/*.pth
-checkpoints/*.ckpt
-!checkpoints/.gitkeep
+# checkpoints/*.pt
+# checkpoints/*.pth
+# checkpoints/*.ckpt
+# !checkpoints/.gitkeep
 
 # Output artifacts (large, can be regenerated)
-outputs/checkpoints/
-outputs/checkpoints_v2/
-outputs/checkpoints_v3/
-outputs/logs/
-outputs/generated_images/
-outputs/generated_images_improved/sample_*.png
-outputs/generated_images_improved/comparison_improved.png
-!outputs/evaluation/
-!outputs/generated_images_improved/presentation_pack.png
-!outputs/generated_images_improved/presentation_pack_summary.json
-!outputs/generated_images_improved/hybrid/presentation_pack.png
-!outputs/generated_images_improved/hybrid/presentation_pack_summary.json
-!outputs/generated_images_improved/retrieval/presentation_pack.png
-!outputs/generated_images_improved/retrieval/presentation_pack_summary.json
-!outputs/generated_images_improved/retrieval/retrieval_metrics.json
+outputs/
+results/
+
+# outputs/checkpoints/
+# outputs/checkpoints_v2/
+# outputs/checkpoints_v3/
+# outputs/logs/
+# outputs/generated_images/
+# outputs/generated_images_improved/sample_*.png
+# outputs/generated_images_improved/comparison_improved.png
+# !outputs/evaluation/
+# !outputs/generated_images_improved/presentation_pack.png
+# !outputs/generated_images_improved/presentation_pack_summary.json
+# !outputs/generated_images_improved/hybrid/presentation_pack.png
+# !outputs/generated_images_improved/hybrid/presentation_pack_summary.json
+# !outputs/generated_images_improved/retrieval/presentation_pack.png
+# !outputs/generated_images_improved/retrieval/presentation_pack_summary.json
+# !outputs/generated_images_improved/retrieval/retrieval_metrics.json
 
 # Pre-trained Stable Diffusion (download at runtime)
 models/ 
 models/stable_diffusion_v1_5/
-!models/stable_diffusion_v1_5/.gitkeep
 
+checkpoints/ 
 # Large data files (download/generate at runtime)
 data/processed/train.pt
 data/processed/test.pt
